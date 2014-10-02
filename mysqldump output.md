@@ -1,3 +1,5 @@
+# mysqldump -uroot test001 --no-autocommit --extended-insert=false --hex-blob=true
+~~~
 -- MySQL dump 10.13  Distrib 5.5.31, for debian-linux-gnu (x86_64)
 --
 -- Host: localhost    Database: test001
@@ -421,3 +423,4 @@ DELIMITER ;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
 -- Dump completed on 2014-10-02 22:14:10 
+~~~
