@@ -1,4 +1,4 @@
-Complete example using autloader classes.
+Complete example using autoloader classes.
 
 ```php
 error_reporting(E_ALL);
