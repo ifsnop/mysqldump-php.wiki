@@ -1,3 +1,5 @@
+Complete example using autloader classes.
+
 ```php
 error_reporting(E_ALL);
 
