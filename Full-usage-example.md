@@ -1,5 +1,4 @@
-~~~
-<?php
+```php
 error_reporting(E_ALL);
 
 require_once __DIR__ . '/vendor/autoload.php';
@@ -25,6 +24,4 @@ $dumpSettings = array(
     );
 
 $dump = new IMysqldump\Mysqldump("database", "user", "pass", "localhost", 'mysql', $dumpSettings);
-?>
-
-~~~
+```
