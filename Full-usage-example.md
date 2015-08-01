@@ -25,5 +25,5 @@ $dumpSettings = array(
     'hex-blob' => true
     );
 
-$dump = new IMysqldump\Mysqldump("database", "user", "pass", "localhost", 'mysql', $dumpSettings);
+$dump = new IMysqldump\Mysqldump("mysql:host=localhost;dbname=testdb", "user", "pass", "localhost", 'mysql', $dumpSettings);
 ```
