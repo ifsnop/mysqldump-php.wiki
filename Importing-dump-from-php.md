@@ -1,8 +1,11 @@
 Snipped from stackoverflow, not tested, but looks nice. Comment if useful!
 
+https://stackoverflow.com/questions/19751354/how-to-import-sql-file-in-mysql-database-using-php
+
+http://stackoverflow.com/a/13246630/1050264
+
 ```php
-// https://stackoverflow.com/questions/19751354/how-to-import-sql-file-in-mysql-database-using-php
-// http://stackoverflow.com/a/13246630/1050264
+error_reporting(E_ALL);
 
 $filename = 'churc.sql';
 $mysql_host = 'localhost';
