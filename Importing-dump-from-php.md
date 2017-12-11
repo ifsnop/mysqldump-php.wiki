@@ -7,7 +7,7 @@ http://stackoverflow.com/a/13246630/1050264
 ```php
 error_reporting(E_ALL);
 
-$filename = 'churc.sql';
+$filename = 'dump.sql';
 $mysql_host = 'localhost';
 $mysql_username = 'root';
 $mysql_password = '';
