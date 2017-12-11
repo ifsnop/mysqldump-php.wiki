@@ -1,3 +1,5 @@
+Snipped from stackoverflow, not tested, but looks nice. Comment if useful!
+
 ~~~
 
 <?php 
@@ -17,24 +19,22 @@ mysql_select_db($mysql_database) or die('Error selecting MySQL database: ' . mys
 
 // Temporary variable, used to store current query
 $templine = '';
-// Read in entire file
-$lines = file($filename);
-// Loop through each line
-foreach ($lines as $line) {
+while (($line = fgets($file)) !== false) { // Loop through each line
     // Skip it if it's a comment
     if (substr($line, 0, 2) == '--' || $line == '')
-    continue;
+        continue;
 
     // Add this line to the current segment
     $templine .= $line;
     // If it has a semicolon at the end, it's the end of the query
     if (substr(trim($line), -1, 1) == ';') {
         // Perform the query
-        mysql_query($templine) or print('Error performing query \'<strong>' . $templine . '\': ' . mysql_error() . '<br /><br />');
+        mysql_query($templine) or print('Error performing query "' . $templine . '":' . mysql_error() . PHP_EOL);
         // Reset temp variable to empty
         $templine = '';
     }
+    yield $line;
 }
+fclose($file);
 echo "Tables imported successfully";
-
 ~~~
