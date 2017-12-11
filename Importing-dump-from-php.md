@@ -4,15 +4,10 @@
 // https://stackoverflow.com/questions/19751354/how-to-import-sql-file-in-mysql-database-using-php
 // http://stackoverflow.com/a/13246630/1050264
 
-// Name of the file
 $filename = 'churc.sql';
-// MySQL host
 $mysql_host = 'localhost';
-// MySQL username
 $mysql_username = 'root';
-// MySQL password
 $mysql_password = '';
-// Database name
 $mysql_database = 'dump';
 
 // Connect to MySQL server
