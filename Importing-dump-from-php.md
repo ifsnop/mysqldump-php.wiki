@@ -1,8 +1,6 @@
 Snipped from stackoverflow, not tested, but looks nice. Comment if useful!
 
-~~~
-
-<?php 
+```php
 // https://stackoverflow.com/questions/19751354/how-to-import-sql-file-in-mysql-database-using-php
 // http://stackoverflow.com/a/13246630/1050264
 
@@ -37,4 +35,4 @@ while (($line = fgets($file)) !== false) { // Loop through each line
 }
 fclose($file);
 echo "Tables imported successfully";
-~~~
+```
