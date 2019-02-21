@@ -26,4 +26,5 @@ $dumpSettings = array(
     );
 
 $dump = new IMysqldump\Mysqldump("mysql:host=localhost;dbname=testdb", "user", "pass", $dumpSettings);
+$dump->start("backup${date}.sql");
 ```
