@@ -4,7 +4,7 @@ Complete example using autoloader classes.
 error_reporting(E_ALL);
 
 require_once __DIR__ . '/vendor/autoload.php';
-include_once(dirname(__FILE__) . '/vendor/ifsnop/lpsf/src/Ifsnop/main.inc.php');
+include_once(dirname(__FILE__) . '/vendor/mysqldump-php/src/Ifsnop/main.inc.php');
 
 use Ifsnop\Mysqldump as IMysqldump;
 
