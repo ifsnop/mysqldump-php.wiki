@@ -14,28 +14,31 @@ $mysql_password = '';
 $mysql_database = 'dump';
 
 // Connect to MySQL server
-mysql_connect($mysql_host, $mysql_username, $mysql_password) or die('Error connecting to MySQL server: ' . mysql_error());
-// Select database
-mysql_select_db($mysql_database) or die('Error selecting MySQL database: ' . mysql_error());
+$link = mysqli_connect($mysql_host, $mysql_username, $mysql_password, $mysql_database); or die('Error connecting to MySQL server: ' . mysqli_connect_error());
 
 // Temporary variable, used to store current query
 $templine = '';
-while (($line = fgets($file)) !== false) { // Loop through each line
-    // Skip it if it's a comment
-    if (substr($line, 0, 2) == '--' || $line == '')
-        continue;
+$handle = fopen($filename , 'r');
+if ($handle) {
+    while (!feof($handle)) { // Loop through each line
+        $line = trim(fgets($handle));
+        // Skip it if it's a comment
+        if (substr($line, 0, 2) == '--' || $line == '') {
+            continue;
+        }
 
-    // Add this line to the current segment
-    $templine .= $line;
-    // If it has a semicolon at the end, it's the end of the query
-    if (substr(trim($line), -1, 1) == ';') {
-        // Perform the query
-        mysql_query($templine) or print('Error performing query "' . $templine . '":' . mysql_error() . PHP_EOL);
-        // Reset temp variable to empty
-        $templine = '';
+        // Add this line to the current segment
+        $templine .= $line;
+
+        // If it has a semicolon at the end, it's the end of the query
+        if (substr(trim($line), -1, 1) == ';') {
+            // Perform the query
+            mysqli_query($link, $templine) or print('Error performing query "' . $templine . '":' . mysqli_error($link) . PHP_EOL);
+            // Reset temp variable to empty
+            $templine = '';
+        }
     }
-    yield $line;
+    fclose($file);
 }
-fclose($file);
 echo "Tables imported successfully";
 ```
