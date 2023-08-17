@@ -8,7 +8,7 @@ include_once(dirname(__FILE__) . '/vendor/mysqldump-php/src/Ifsnop/main.inc.php'
 
 use Ifsnop\Mysqldump as IMysqldump;
 
-$fecha = date('Ymd');
+$date = date('Ymd');
 $dumpSettings = array(
     'compress' => IMysqldump\Mysqldump::NONE,
     'no-data' => false,
