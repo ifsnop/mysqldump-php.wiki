@@ -3,8 +3,6 @@ An example of how to stream the mysqldump directly to a Google Cloud Storage fil
 ```php
 <?php
 
-# Public Domain CC0 license. https://creativecommons.org/publicdomain/zero/1.0/
-
 # Install requirements:
 # composer require ifsnop/mysqldump-php
 # composer require google/cloud-storage
