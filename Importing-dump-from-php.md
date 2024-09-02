@@ -43,7 +43,7 @@ if ($handle) {
 echo "Tables imported successfully";
 ```
 
-If for example you would like/need to trim any comments (mysqldump-php/mysql uses comments to keep compatibility between mysql versions) you could use this regex as suggested by https://github.com/KevsRepos in #263.
+If for example you would like/need to trim any comments (mysqldump-php/mysql uses comments to keep compatibility between mysql versions) you could use this regex as suggested by [@KevsRepos](https://github.com/KevsRepos) in [#263](https://github.com/ifsnop/mysqldump-php/issues/263).
 
 ```
 $sql = trim(preg_replace("/\/\*(?:.|\n)*?\*\/\s*;/", '', $file));
